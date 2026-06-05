@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Healthcare Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="chat-container">
+
+    <div class="header">
+        🏥 AI Healthcare Assistant
+    </div>
+
+    <div class="chat-box">
+
+        <div class="bot-message">
+            Hello! Please enter your city and symptoms.
+        </div>
+
+        {% if result %}
+
+        <div class="user-message">
+            City: {{ city }}
+            <br>
+            Symptoms: {{ symptoms }}
+        </div>
+
+        <div class="bot-message">
+
+            <strong>Predicted Disease:</strong>
+            {{ result.disease }}
+
+            <br><br>
+
+            <strong>Required Specialty:</strong>
+            {{ result.specialty }}
+
+            <br><br>
+
+            <strong>Recommended Hospitals:</strong>
+
+            <ul>
+            {% for hospital in result.hospitals %}
+                <li>
+                    <b>{{ hospital.name }}</b>
+                    <br>
+                    Rating: {{ hospital.rating }}
+                    <br>
+                    {{ hospital.address }}
+                </li>
+            {% endfor %}
+            </ul>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="city"
+            placeholder="Enter City"
+            required
+        >
+
+        <textarea
+            name="symptoms"
+            placeholder="Enter symptoms separated by commas"
+            required
+        ></textarea>
+
+        <button type="submit">
+            Find Hospital
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

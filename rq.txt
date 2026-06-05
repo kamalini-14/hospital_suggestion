@@ -1,0 +1,10 @@
+pandas
+numpy
+scikit-learn
+joblib
+streamlit
+openpyxl
+crewai
+langchain
+langchain-community
+python-dotenv
