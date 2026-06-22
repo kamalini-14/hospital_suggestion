@@ -1,85 +1,30 @@
 from flask import Flask, render_template, request
-import pandas as pd
+from agents.router_agent import process_query
+import warnings
 
-from agents.symptom_agent import predict_disease
-from agents.specialty_mapper_agent import get_specialty
+warnings.filterwarnings("ignore")
 
 app = Flask(__name__)
 
-hospitals = pd.read_csv(
-    "C:\\Users\\kamal\\Downloads\\healthcare\\datasets\\wib-hospitals-all (6).csv"
-)
-
-
-def search_hospital(city, specialty):
-
-    result = hospitals[
-        (hospitals["city"].str.lower() == city.lower())
-        &
-        (
-            hospitals["specialties"]
-            .str.contains(
-                specialty,
-                case=False,
-                na=False
-            )
-        )
-    ]
-
-    result = result.sort_values(
-        by="rating",
-        ascending=False
-    )
-
-    return result.head(5)
-
-
-@app.route("/", methods=["GET","POST"])
+@app.route("/", methods=["GET", "POST"])
 def home():
 
     result = None
     city = ""
-    symptoms = ""
-
+    query = ""
     if request.method == "POST":
 
         city = request.form["city"]
+        query = request.form["query"]
 
-        symptoms = request.form["symptoms"]
-
-        symptom_list = [
-            x.strip()
-            for x in symptoms.split(",")
-        ]
-
-        disease = predict_disease(
-            symptom_list
-        )
-
-        specialty = get_specialty(
-            disease
-        )
-
-        hospitals_found = search_hospital(
-            city,
-            specialty
-        )
-
-        result = {
-            "disease": disease,
-            "specialty": specialty,
-            "hospitals": hospitals_found.to_dict(
-                "records"
-            )
-        }
+        result = process_query(city, query)
 
     return render_template(
-        "index.html",
-        result=result,
-        city=city,
-        symptoms=symptoms
-    )
-
+    "index.html",
+    result=result,
+    city=city,
+    query=query
+)
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)

@@ -1,74 +1,83 @@
 body{
+    margin:0;
+    padding:0;
+    font-family:Arial, sans-serif;
     background:#f4f6f9;
-    font-family:Arial;
-    display:flex;
-    justify-content:center;
-    padding:30px;
 }
 
 .chat-container{
-    width:700px;
-    background:white;
-    border-radius:15px;
-    box-shadow:0px 0px 15px rgba(0,0,0,0.1);
-    overflow:hidden;
+    width:80%;
+    max-width:900px;
+    margin:20px auto;
 }
 
 .header{
-    background:#1f7aec;
+    background:#2c7be5;
     color:white;
-    padding:20px;
+    padding:15px;
     text-align:center;
     font-size:24px;
-    font-weight:bold;
+    border-radius:10px 10px 0 0;
 }
 
 .chat-box{
-    height:450px;
-    overflow-y:auto;
+    background:white;
     padding:20px;
+    min-height:400px;
+    border:1px solid #ddd;
 }
 
 .bot-message{
-    background:#e9f2ff;
-    padding:12px;
+    background:#eef4ff;
+    padding:15px;
     border-radius:10px;
     margin-bottom:15px;
-    max-width:80%;
 }
 
 .user-message{
-    background:#d4ffd6;
-    padding:12px;
+    background:#d4edda;
+    padding:15px;
     border-radius:10px;
-    margin-left:auto;
     margin-bottom:15px;
-    max-width:80%;
+    text-align:right;
 }
 
-form{
-    display:flex;
-    flex-direction:column;
-    padding:15px;
+.input-form{
+    background:white;
+    padding:20px;
+    border:1px solid #ddd;
+    border-top:none;
 }
 
 input,
 textarea{
+    width:100%;
     padding:12px;
     margin-bottom:10px;
     border:1px solid #ccc;
-    border-radius:8px;
+    border-radius:6px;
+    box-sizing:border-box;
 }
 
 button{
+    width:100%;
     padding:12px;
-    background:#1f7aec;
-    color:white;
     border:none;
-    border-radius:8px;
+    background:#2c7be5;
+    color:white;
+    font-size:16px;
+    border-radius:6px;
     cursor:pointer;
 }
 
 button:hover{
-    background:#155dc2;
+    opacity:0.9;
+}
+
+.hospital-card{
+    border:1px solid #ddd;
+    border-radius:8px;
+    padding:12px;
+    margin-top:10px;
+    background:#fafafa;
 }

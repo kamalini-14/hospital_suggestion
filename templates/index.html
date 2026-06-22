@@ -2,55 +2,98 @@
 <html>
 <head>
     <title>AI Healthcare Assistant</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
+
 <body>
 
 <div class="chat-container">
 
     <div class="header">
-        🏥 AI Healthcare Assistant
+        🏥 AI Healthcare Multi-Agent Assistant
     </div>
 
     <div class="chat-box">
 
         <div class="bot-message">
-            Hello! Please enter your city and symptoms.
+            Hello! 👋 <br><br>
+            Enter your city and describe your symptoms naturally.
+            <br><br>
+            Example:
+            <br>
+            "My eyes are red and itchy and I have headache."
         </div>
 
         {% if result %}
 
         <div class="user-message">
-            City: {{ city }}
-            <br>
-            Symptoms: {{ symptoms }}
+
+            <strong>📍 City:</strong>
+            {{ city }}
+
+            <br><br>
+
+            <strong>🤒 Symptoms:</strong>
+            {{ symptoms }}
+
         </div>
 
         <div class="bot-message">
 
-            <strong>Predicted Disease:</strong>
-            {{ result.disease }}
+            <h3>🩺 Predicted Disease</h3>
 
-            <br><br>
+            <p>{{ result.disease }}</p>
 
-            <strong>Required Specialty:</strong>
-            {{ result.specialty }}
-
-            <br><br>
-
-            <strong>Recommended Hospitals:</strong>
+            <h3>🔍 Matched Symptoms</h3>
 
             <ul>
-            {% for hospital in result.hospitals %}
-                <li>
-                    <b>{{ hospital.name }}</b>
-                    <br>
-                    Rating: {{ hospital.rating }}
-                    <br>
-                    {{ hospital.address }}
-                </li>
-            {% endfor %}
+                {% for symptom in result.matched %}
+                    <li>{{ symptom }}</li>
+                {% endfor %}
             </ul>
+
+            <h3>🧠 AI Analysis</h3>
+
+            <p>{{ result.reasoning }}</p>
+
+            <h3>👨‍⚕️ Required Specialty</h3>
+
+            <p>{{ result.specialty }}</p>
+
+            <h3>💡 Healthcare Advice</h3>
+
+            <p>{{ result.ai_response }}</p>
+
+            <h3>🏥 Recommended Hospitals</h3>
+
+            {% for hospital in result.hospitals %}
+
+            <div class="hospital-card">
+
+                <h4>{{ hospital.name }}</h4>
+
+                <p>
+                    ⭐ Rating:
+                    {{ hospital.rating }}
+                </p>
+
+                <p>
+                    📍 {{ hospital.address }}
+                </p>
+
+                {% if hospital.phone %}
+                <p>
+                    📞 {{ hospital.phone }}
+                </p>
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
 
         </div>
 
@@ -58,23 +101,30 @@
 
     </div>
 
-    <form method="POST">
+    <form method="POST" class="input-form">
 
         <input
             type="text"
             name="city"
-            placeholder="Enter City"
+            placeholder="Enter your city"
             required
         >
 
-        <textarea
-            name="symptoms"
-            placeholder="Enter symptoms separated by commas"
-            required
-        ></textarea>
+       <textarea
+    name="query"
+    rows="4"
+    placeholder="Describe your problem...
+
+Examples:
+I have eye irritation and headache
+Need an eye hospital in Coimbatore
+Looking for a cardiologist in Chennai
+"
+    required
+></textarea>
 
         <button type="submit">
-            Find Hospital
+            Get Recommendation
         </button>
 
     </form>
